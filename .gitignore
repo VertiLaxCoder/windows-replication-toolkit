@@ -1,0 +1,9 @@
+# Raw audit evidence: machine-specific identifiers and personal data.
+# The README marks this directory "Do not distribute".
+_audit/
+
+# Runtime logs and verification reports from local runs
+Logs/
+
+# Local agent-session export (large, contains machine data)
+context

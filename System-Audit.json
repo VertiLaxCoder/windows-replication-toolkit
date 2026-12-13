@@ -1,0 +1,1162 @@
+{
+    "schemaVersion":  "1.0",
+    "documentType":  "system-audit",
+    "generatedAt":  "2026-12-12T20:10:41Z",
+    "auditType":  "read-only inspection of the live reference installation",
+    "toolContext":  {
+                        "auditor":  "OpenCode coding agent",
+                        "method":  "Registry provider, CIM/WMI, .NET service APIs, powercfg, Get-SmbServerConfiguration, Get-NetFirewallProfile, scheduled-task inventory and read-only file inspection. The active power scheme was enumerated setting-by-setting with powercfg, including hidden processor, storage, PCIe and USB values.",
+                        "elevation":  {
+                                          "isAdmin":  false,
+                                          "consequence":  "Some machine-wide inventories could not be read: DISM optional-feature and capability lists, provisioned AppX enumeration, Defender exclusions, firewall rules, security policy export, BCD, BitLocker/TPM status and a few protected registry keys. Registry and CIM fallbacks were used where possible; gaps are listed in limitations."
+                                      }
+                    },
+    "referenceMachine":  {
+                             "role":  "reference installation whose reviewed settings may be replicated",
+                             "hostname":  "[redacted]",
+                             "userProfile":  "[redacted]",
+                             "manufacturer":  "Micro-Star International Co., Ltd.",
+                             "model":  "MSI PRO Z690-P DDR4 (MS-7D36)",
+                             "serialNumber":  "[redacted]",
+                             "bios":  "American Megatrends International, LLC. A.N0, 2025-08-06",
+                             "domain":  "WORKGROUP",
+                             "partOfDomain":  false,
+                             "timeZone":  "Caucasus Standard Time (UTC+04:00)",
+                             "locale":  "en-US",
+                             "systemType":  "x64-based desktop PC"
+                         },
+    "operatingSystem":  {
+                            "caption":  "Microsoft Windows 10 Pro",
+                            "version":  "10.0.19045",
+                            "build":  19045,
+                            "ubr":  6456,
+                            "displayVersion":  "22H2",
+                            "editionId":  "Professional",
+                            "installationType":  "Client",
+                            "architecture":  "64-bit",
+                            "installDate":  "2025-08-31",
+                            "lastBoot":  "2026-12-12T22:04:00",
+                            "powershell":  "5.1.19041.6456",
+                            "activation":  "Not recorded; activation identifiers intentionally excluded.",
+                            "pendingReboot":  {
+                                                  "cbsRebootPending":  false,
+                                                  "windowsUpdateRebootRequired":  false,
+                                                  "pendingFileRenameOperations":  false
+                                              }
+                        },
+    "hardware":  {
+                     "cpu":  {
+                                 "name":  "12th Gen Intel(R) Core(TM) i9-12900F",
+                                 "cores":  16,
+                                 "logicalProcessors":  24
+                             },
+                     "memory":  {
+                                    "totalGB":  32,
+                                    "reportedSpeed":  "DDR4-3600"
+                                },
+                     "gpu":  [
+                                 {
+                                     "name":  "NVIDIA GeForce GTX 1650",
+                                     "vendor":  "NVIDIA",
+                                     "driverVersion":  "32.0.15.8180",
+                                     "driverDate":  "2025-10-29",
+                                     "reportedVRAMGB":  4,
+                                     "status":  "OK"
+                                 },
+                                 {
+                                     "name":  "NVIDIA GeForce RTX 5070",
+                                     "vendor":  "NVIDIA",
+                                     "driverVersion":  "32.0.15.8180",
+                                     "driverDate":  "2025-10-29",
+                                     "status":  "Present in PnP driver inventory",
+                                     "note":  "Listed in the signed-driver inventory; Win32_VideoController did not enumerate it when the hardware summary was captured."
+                                 },
+                                 {
+                                     "name":  "Meta Virtual Monitor",
+                                     "vendor":  "Meta Inc.",
+                                     "driverVersion":  "5.3.57.114",
+                                     "status":  "OK",
+                                     "note":  "Virtual display adapter, environment-specific."
+                                 },
+                                 {
+                                     "name":  "Virtual Display Driver",
+                                     "vendor":  "MikeTheTech",
+                                     "driverVersion":  "23.40.36.27",
+                                     "status":  "Error",
+                                     "note":  "Virtual display adapter reported an error at audit time."
+                                 }
+                             ],
+                     "display":  {
+                                     "resolution":  "1920x1080",
+                                     "refreshHz":  60
+                                 },
+                     "firmware":  {
+                                      "mode":  "UEFI",
+                                      "secureBootEnabled":  true,
+                                      "diskPartitionStyle":  "GPT"
+                                  },
+                     "virtualization":  {
+                                            "hypervisorPresent":  true,
+                                            "hyperVEnabled":  true,
+                                            "wslEnabled":  true,
+                                            "sandboxEnabled":  true,
+                                            "vbsStatus":  "Running (VirtualizationBasedSecurityStatus=2)",
+                                            "securityServicesConfigured":  [
+
+                                                                           ],
+                                            "securityServicesRunning":  [
+
+                                                                        ],
+                                            "hvciEnabled":  false,
+                                            "note":  "Hyper-V is enabled for development. VBS is running, but no Credential Guard or HVCI service is configured."
+                                        }
+                 },
+    "storage":  {
+                    "disks":  [
+                                  {
+                                      "name":  "KINGSTON SNV2S500G",
+                                      "media":  "SSD",
+                                      "bus":  "NVMe",
+                                      "sizeGB":  500,
+                                      "role":  "boot/system",
+                                      "partitionStyle":  "GPT",
+                                      "health":  "Healthy"
+                                  },
+                                  {
+                                      "name":  "TEAM T253128GB",
+                                      "media":  "SSD",
+                                      "bus":  "SATA",
+                                      "sizeGB":  128,
+                                      "health":  "Healthy"
+                                  },
+                                  {
+                                      "name":  "SSD 480GB",
+                                      "media":  "SSD",
+                                      "bus":  "SATA",
+                                      "sizeGB":  480,
+                                      "health":  "Healthy"
+                                  },
+                                  {
+                                      "name":  "Msft Virtual Disk",
+                                      "media":  "File-backed virtual",
+                                      "sizeGB":  8,
+                                      "health":  "Healthy",
+                                      "note":  "Hyper-V/container virtual disk."
+                                  }
+                              ],
+                    "volumes":  [
+                                    {
+                                        "drive":  "C:",
+                                        "sizeGB":  465.1,
+                                        "freeGB":  75.6,
+                                        "fileSystem":  "NTFS"
+                                    },
+                                    {
+                                        "drive":  "E:",
+                                        "sizeGB":  447.1,
+                                        "freeGB":  0.6,
+                                        "fileSystem":  "NTFS"
+                                    },
+                                    {
+                                        "drive":  "F:",
+                                        "label":  "Windows 10",
+                                        "sizeGB":  119.1,
+                                        "freeGB":  15.5,
+                                        "fileSystem":  "NTFS"
+                                    },
+                                    {
+                                        "drive":  null,
+                                        "label":  "PortableBaseLayer",
+                                        "sizeGB":  8,
+                                        "freeGB":  7.5,
+                                        "fileSystem":  "NTFS"
+                                    }
+                                ],
+                    "pagefile":  {
+                                     "configured":  true,
+                                     "volumes":  [
+                                                     {
+                                                         "drive":  "C:",
+                                                         "initialMB":  1024,
+                                                         "maximumMB":  2048
+                                                     },
+                                                     {
+                                                         "drive":  "F:",
+                                                         "initialMB":  20480,
+                                                         "maximumMB":  51200
+                                                     }
+                                                 ],
+                                     "assessment":  "Hardware-specific custom layout. Not replicated; target machines should use Windows-managed paging or sizes based on their own RAM and disk."
+                                 },
+                    "filesystem":  {
+                                       "ntfsDisableLastAccessUpdate":  2147483650,
+                                       "ntfsDisableLastAccessUpdateHex":  "0x80000002",
+                                       "ntfsDisable8dot3NameCreation":  2,
+                                       "longPathsEnabled":  1,
+                                       "prefetcher":  3,
+                                       "storageSense":  "Mostly disabled/not configured; no aggressive cleanup policy observed.",
+                                       "defragTask":  "ScheduledDefrag is Ready (enabled).",
+                                       "searchIndexing":  {
+                                                              "useLowPriorityConfiguration":  1,
+                                                              "disableAutomaticRemovableDriveIndexing":  1,
+                                                              "note":  "Replicated as STOR-01/STOR-02; the low-priority value may already match some builds."
+                                                          }
+                                   },
+                    "crashDumps":  {
+                                       "crashDumpEnabled":  3,
+                                       "interpretation":  "Small memory dump (256 KB class) rather than the automatic memory dump used by many Windows 10 systems.",
+                                       "minidumpsCount":  5,
+                                       "autoReboot":  1,
+                                       "overwrite":  1,
+                                       "assessment":  "Small memory dump (256 KB class) rather than the automatic memory dump used by many Windows 10 systems. Repair restores CrashDumpEnabled=7; MinidumpsCount is left at 5 because it is informational and low impact."
+                                   }
+                },
+    "securityPosture":  {
+                            "summary":  "The machine keeps UAC, all firewall profiles, Secure Boot, SMBv1-off and RDP-off, but it has two critical harmful deviations: Defender real-time protection is disabled and Windows Update automatic updating is policy-disabled. System Restore and Windows Update Medic scheduled tasks are also disabled.",
+                            "checks":  [
+                                           {
+                                               "id":  "DEF-RTP",
+                                               "check":  "Microsoft Defender real-time protection",
+                                               "status":  "FAIL",
+                                               "severity":  "Critical",
+                                               "observed":  "RealTimeProtectionEnabled=False; BehaviorMonitorEnabled=False; IoavProtectionEnabled=False; OnAccessProtectionEnabled=False",
+                                               "expected":  "Enabled with behavior, IOAV and on-access protection",
+                                               "cause":  "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows Defender\\Real-Time Protection\\DisableRealtimeMonitoring=1 and the same value under HKLM\\SOFTWARE\\Microsoft\\Windows Defender\\Real-Time Protection",
+                                               "assessment":  "Harmful. Windows Defender is the only registered antivirus product, so the machine is running without real-time malware protection."
+                                           },
+                                           {
+                                               "id":  "DEF-TP",
+                                               "check":  "Defender tamper protection",
+                                               "status":  "WARN",
+                                               "severity":  "Medium",
+                                               "observed":  "IsTamperProtected=False; Features\\TamperProtection=4; TamperProtectionSource=2",
+                                               "expected":  "Enabled where supported",
+                                               "assessment":  "Tamper protection is not active, which makes the disabled real-time policy easier to persist."
+                                           },
+                                           {
+                                               "id":  "DEF-CLOUD",
+                                               "check":  "Defender cloud protection and sample submission",
+                                               "status":  "WARN",
+                                               "severity":  "Low",
+                                               "observed":  "SpynetReporting=0; SubmitSamplesConsent=2 (never send); PUAProtection=0",
+                                               "expected":  "Cloud protection enabled and safe samples allowed, or an explicit privacy decision",
+                                               "assessment":  "Reduces protection quality. Repair restores SpynetReporting=2 and SubmitSamplesConsent=1 in policy and non-policy locations; PUAProtection remains at the Windows default of 0."
+                                           },
+                                           {
+                                               "id":  "DEF-SVC",
+                                               "check":  "Defender service",
+                                               "status":  "PASS",
+                                               "severity":  "Info",
+                                               "observed":  "WinDefend Start=2 (Automatic), service running; AMRunningMode=Normal",
+                                               "assessment":  "The service is healthy; protection is disabled by policy/preferences rather than by a missing service."
+                                           },
+                                           {
+                                               "id":  "UAC",
+                                               "check":  "User Account Control",
+                                               "status":  "PASS",
+                                               "severity":  "Info",
+                                               "observed":  "EnableLUA=1; ConsentPromptBehaviorAdmin=5; PromptOnSecureDesktop=1; EnableInstallerDetection=1; EnableSecureUIAPaths=1; EnableVirtualization=1; FilterAdministratorToken=0",
+                                               "expected":  "Enabled; consent prompt on secure desktop",
+                                               "assessment":  "Preserved. The toolkit never weakens UAC."
+                                           },
+                                           {
+                                               "id":  "FW",
+                                               "check":  "Windows Firewall",
+                                               "status":  "PASS",
+                                               "severity":  "Info",
+                                               "observed":  "Domain, Private and Public profiles enabled; inbound block, outbound allow; mpssvc Start=2",
+                                               "expected":  "All profiles enabled unless a managed exception exists",
+                                               "assessment":  "Preserved. Firewall rules were not enumerable without elevation."
+                                           },
+                                           {
+                                               "id":  "SB",
+                                               "check":  "Secure Boot",
+                                               "status":  "PASS",
+                                               "severity":  "Info",
+                                               "observed":  "UEFISecureBootEnabled=1; GPT boot disk; UEFI firmware",
+                                               "expected":  "Enabled on capable hardware",
+                                               "assessment":  "Preserved. This is firmware/hardware state, not a portable registry tweak."
+                                           },
+                                           {
+                                               "id":  "VBS",
+                                               "check":  "Virtualization-based security",
+                                               "status":  "INFO",
+                                               "severity":  "Info",
+                                               "observed":  "VirtualizationBasedSecurityStatus=2 (running); SecurityServicesConfigured=[0]; SecurityServicesRunning=[0]; hypervisor present",
+                                               "expected":  "Optional; HVCI/Credential Guard depend on hardware and drivers",
+                                               "assessment":  "No VBS security service is active. Enabling HVCI or Credential Guard is hardware-specific and is not replicated."
+                                           },
+                                           {
+                                               "id":  "SMB1",
+                                               "check":  "SMBv1",
+                                               "status":  "PASS",
+                                               "severity":  "Info",
+                                               "observed":  "EnableSMB1Protocol=False",
+                                               "expected":  "Disabled",
+                                               "assessment":  "Good default; preserved."
+                                           },
+                                           {
+                                               "id":  "SMB-SIGN",
+                                               "check":  "SMB signing",
+                                               "status":  "WARN",
+                                               "severity":  "Low",
+                                               "observed":  "Server RequireSecuritySignature=False, EnableSecuritySignature=False, EncryptData=False, RejectUnencryptedAccess=True; client RequireSecuritySignature=False, EnableSecuritySignature=True",
+                                               "expected":  "Require signing where clients support it",
+                                               "assessment":  "Signing is not required on either side. Repair requires server and client signing. Encryption remains a manual compatibility decision because forcing it can break legacy NAS; RejectUnencryptedAccess=True is preserved."
+                                           },
+                                           {
+                                               "id":  "RDP",
+                                               "check":  "Remote Desktop",
+                                               "status":  "PASS",
+                                               "severity":  "Info",
+                                               "observed":  "fDenyTSConnections=1; RDP-Tcp UserAuthentication=1; SecurityLayer=2; MinEncryptionLevel=2; TermService Start=3 (Manual)",
+                                               "expected":  "Disabled unless remote administration is required",
+                                               "assessment":  "Good default; preserved."
+                                           },
+                                           {
+                                               "id":  "NTLM",
+                                               "check":  "NTLM and anonymous access",
+                                               "status":  "INFO",
+                                               "severity":  "Low",
+                                               "observed":  "NtlmMinClientSec=0x20000000; NtlmMinServerSec=0x20000000; NoLmHash=1; LimitBlankPasswordUse=1; RestrictAnonymousSAM=1; RestrictAnonymous=0; LmCompatibilityLevel not configured",
+                                               "expected":  "NTLMv2-only where possible",
+                                               "assessment":  "Partially hardened. NTLM is not disabled; 0x20000000 enforces 128-bit session security, not full NTLMv2-only policy."
+                                           },
+                                           {
+                                               "id":  "PS2",
+                                               "check":  "PowerShell 2.0 engine",
+                                               "status":  "WARN",
+                                               "severity":  "Medium",
+                                               "observed":  "Optional feature MicrosoftWindowsPowerShellV2/V2Root enabled",
+                                               "expected":  "Disabled on modern systems unless a legacy application requires it",
+                                               "assessment":  "Obsolete and security-relevant. Repair disables the PowerShell 2.0 engine and root features and Internet Explorer 11 with DISM; requires elevation and reboot."
+                                           },
+                                           {
+                                               "id":  "LLMNR",
+                                               "check":  "LLMNR",
+                                               "status":  "WARN",
+                                               "severity":  "Low",
+                                               "observed":  "No EnableMulticast policy; LLMNR enabled (default)",
+                                               "expected":  "Disabled in security-hardened environments",
+                                               "assessment":  "Default behavior that can be poisoned to capture NTLM hashes. Repair sets EnableMulticast=0; legacy single-label name resolution may need DNS or a hosts entry."
+                                           },
+                                           {
+                                               "id":  "BL",
+                                               "check":  "BitLocker and TPM",
+                                               "status":  "UNKNOWN",
+                                               "severity":  "Info",
+                                               "observed":  "Access denied without elevation",
+                                               "expected":  "Encrypt system volume when the threat model requires it",
+                                               "assessment":  "Cannot be audited from the current session; state is not copied by the toolkit."
+                                           }
+                                       ]
+                        },
+    "updates":  {
+                    "hotfixes":  [
+                                     "KB5066791",
+                                     "KB5066790",
+                                     "KB5011048",
+                                     "KB5066135",
+                                     "KB5015684",
+                                     "KB5032907",
+                                     "KB5014032"
+                                 ],
+                    "lastHotfixInstalled":  "2026-01-14",
+                    "defenderSignatures":  {
+                                               "version":  "1.465.64.0",
+                                               "updated":  "2026-12-12T15:26:36"
+                                           },
+                    "services":  {
+                                     "wuauserv":  "Running / Manual",
+                                     "UsoSvc":  "Running / Automatic",
+                                     "BITS":  "Stopped / Manual",
+                                     "DoSvc":  "Running / Manual",
+                                     "TrustedInstaller":  "Stopped / Manual"
+                                 },
+                    "policy":  {
+                                   "noAutoUpdate":  1,
+                                   "auOptions":  null,
+                                   "targetReleaseVersion":  1,
+                                   "targetReleaseVersionInfo":  "22H2",
+                                   "deferFeatureUpdates":  null,
+                                   "deferQualityUpdates":  null
+                               },
+                    "assessment":  "NoAutoUpdate=1 is a harmful deviation: it blocks automatic update installation and conflicts with the requirement to preserve servicing and security updates. TargetReleaseVersion=22H2 is reasonable because 22H2 is the final Windows 10 feature release, but it is redundant and can block an intentional Windows 11 upgrade on capable hardware. Repair deletes NoAutoUpdate and removes both the per-user UX and machine-policy release pins; re-add the pin deliberately if upgrades must be blocked."
+                },
+    "power":  {
+                  "activeScheme":  {
+                                       "name":  "Ultimate Performance",
+                                       "guid":  "48f76cf0-935f-420f-9045-1c2c07e68779",
+                                       "defaultScheme":  "Balanced"
+                                   },
+                  "hibernation":  {
+                                      "hibernateEnabled":  0,
+                                      "hiberbootEnabled":  1,
+                                      "assessment":  "Hibernation is disabled, so the HiberbootEnabled=1 fast-startup value is effectively inert. This is consistent on a desktop but inconsistent as a policy state."
+                                  },
+                  "keySettings":  {
+                                      "processorMinAcPercent":  100,
+                                      "processorMinDcPercent":  5,
+                                      "processorMaxPercent":  100,
+                                      "coreParkingPercent":  100,
+                                      "displayOffAcSeconds":  600,
+                                      "displayOffDcSeconds":  300,
+                                      "sleepAcSeconds":  0,
+                                      "sleepDcSeconds":  900,
+                                      "diskIdleTimeoutAcSeconds":  0,
+                                      "criticalBatteryAction":  2,
+                                      "lowBatteryAction":  0,
+                                      "displayBrightnessAcPercent":  100,
+                                      "displayBrightnessDcPercent":  40
+                                  },
+                  "assessment":  "Ultimate Performance plus 100% minimum processor state keeps clocks high and disables core parking. The expanded toolkit reproduces 85 effective AC/DC values by GUID, including hidden processor, heterogeneous-scheduling, storage, PCIe, USB, sleep, display and button settings. It excludes cooling policy, duty cycling and throttle states because they depend on the chassis and power delivery. Laptops are skipped unless -Force is used. Voltage, current, thermal limits and overclocking are never touched.",
+                  "effectiveSettingsCaptured":  136,
+                  "replicatedSettings":  85,
+                  "excludedSettings":  [
+                                           "PWR-42 system cooling policy: thermal policy is hardware- and chassis-dependent.",
+                                           "PWR-49 processor duty cycling: platform/firmware-dependent power behavior.",
+                                           "PWR-52 processor throttle states: thermal/power-delivery-dependent."
+                                       ]
+              },
+    "privacy":  {
+                    "telemetry":  {
+                                      "allowTelemetryPolicy":  0,
+                                      "allowTelemetryLegacyPolicy":  0,
+                                      "maxTelemetryAllowed":  0,
+                                      "doNotShowFeedbackNotifications":  1,
+                                      "diagTrackService":  "Disabled",
+                                      "dmwappushservice":  "Disabled",
+                                      "note":  "On Windows 10 Pro, AllowTelemetry=0 is normally coerced to the minimum level the edition permits (Required/1). The policy still minimizes upload."
+                                  },
+                    "contentAndAdvertising":  {
+                                                  "advertisingIdEnabled":  0,
+                                                  "tailoredExperiencesEnabled":  0,
+                                                  "feedbackFrequency":  0,
+                                                  "contentDeliveryManagerValues":  16,
+                                                  "silentInstalledAppsEnabled":  0,
+                                                  "systemPaneSuggestionsEnabled":  0,
+                                                  "softLandingEnabled":  0,
+                                                  "preInstalledAppsEnabled":  0,
+                                                  "oemPreInstalledAppsEnabled":  0,
+                                                  "rotatingLockScreenEnabled":  0,
+                                                  "rotatingLockScreenOverlayEnabled":  0,
+                                                  "subscribedContentValues":  "338388, 338389, 338393, 353694 and 353696 all 0",
+                                                  "syncProviderNotifications":  0,
+                                                  "cloudContentPolicies":  {
+                                                                               "disableWindowsConsumerFeatures":  1,
+                                                                               "disableCloudOptimizedContent":  1,
+                                                                               "disableConsumerAccountStateContent":  1,
+                                                                               "disableSoftLanding":  1
+                                                                           }
+                                              },
+                    "searchAndAssistant":  {
+                                               "allowCortana":  0,
+                                               "connectedSearchUseWeb":  0,
+                                               "allowCloudSearch":  0,
+                                               "bingSearchEnabled":  0,
+                                               "cortanaConsent":  null,
+                                               "searchboxTaskbarMode":  2,
+                                               "showCortanaButton":  0
+                                           },
+                    "activityAndClipboard":  {
+                                                 "enableActivityFeed":  0,
+                                                 "publishUserActivities":  0,
+                                                 "uploadUserActivities":  0,
+                                                 "allowCrossDeviceClipboard":  0,
+                                                 "note":  "Timeline/activity history and cross-device clipboard are disabled; local clipboard history is not affected."
+                                             },
+                    "inputPersonalization":  {
+                                                 "restrictImplicitTextCollection":  1,
+                                                 "restrictImplicitInkCollection":  1,
+                                                 "harvestContacts":  0,
+                                                 "acceptedPrivacyPolicy":  0
+                                             },
+                    "location":  {
+                                     "consentStoreValue":  "Deny",
+                                     "allowLocationPolicy":  null,
+                                     "note":  "Location is denied for the current user and machine consent store; per-app overrides may exist."
+                                 },
+                    "onedrive":  {
+                                     "disableFileSyncPolicy":  1,
+                                     "assessment":  "OneDrive sync is policy-blocked. Aggressive; excluded from Safe and Balanced profiles."
+                                 },
+                    "hostsFile":  "Only the default localhost entry; no third-party DNS blocking or hosts-based ad blocking.",
+                    "assessment":  "The machine is aggressively debloated for privacy: telemetry, consumer content, web search, activity history, cross-device clipboard, input personalization and OneDrive sync are all reduced or disabled. Most of this is portable; OneDrive blocking and location denial are optional because they change functionality."
+                },
+    "shellAndExplorer":  {
+                             "fileExtensionsShown":  true,
+                             "hideFileExt":  0,
+                             "showTaskViewButton":  0,
+                             "newsAndInterestsMode":  2,
+                             "showCortanaButton":  0,
+                             "showSyncProviderNotifications":  0,
+                             "launchTo":  "Not configured (default)",
+                             "darkMode":  {
+                                              "appsUseLightTheme":  0,
+                                              "systemUsesLightTheme":  0
+                                          },
+                             "transparency":  1,
+                             "visualEffectsMask":  "9E 1E 07 80 12 00 00 00",
+                             "menuShowDelay":  400,
+                             "minAnimate":  1,
+                             "fontSmoothing":  2,
+                             "fontSmoothingType":  2,
+                             "startLayoutPolicy":  {
+                                                       "lockedStartLayout":  0,
+                                                       "startLayoutFile":  "C:\\Windows\\StartMenuLayout.xml",
+                                                       "fileExists":  false,
+                                                       "assessment":  "Stale/inert policy artifact. Because LockedStartLayout=0, the missing file has no effect. Not replicated."
+                                                   },
+                             "personalization":  "A personal wallpaper path and taskbar pins were observed but are excluded as personal data.",
+                             "hiddenFilesShown":  true,
+                             "showStatusBar":  true,
+                             "startTrackProgs":  0,
+                             "onboardUnpinCortana":  1,
+                             "peopleBand":  0,
+                             "notificationSounds":  0,
+                             "criticalToastsAboveLock":  0,
+                             "lockScreenToastEnabled":  0,
+                             "threeDObjectsIconHidden":  true,
+                             "toastsAboveLock":  0
+                         },
+    "network":  {
+                    "adapters":  [
+                                     "Realtek Gaming 2.5GbE Family Controller (active, 1 Gbps)",
+                                     "Realtek RTL8188FTV USB Wi-Fi (disconnected)",
+                                     "Bluetooth PAN",
+                                     "Hyper-V virtual adapters (Default Switch, WSL, per-adapter vEthernet)",
+                                     "VirtualBox Host-Only adapters",
+                                     "Radmin VPN adapter"
+                                 ],
+                    "dns":  {
+                                "configuration":  "DHCP-provided on the active Ethernet adapter",
+                                "serversObserved":  [
+                                                        "212.73.87.254",
+                                                        "212.73.86.254"
+                                                    ],
+                                "assessment":  "ISP-assigned; not a custom hardening choice and not replicated. No third-party DNS policy or DoH configuration was found."
+                            },
+                    "tcp":  {
+                                "congestionProvider":  "CUBIC",
+                                "autoTuningLevel":  "Normal",
+                                "ecn":  "Disabled",
+                                "timestamps":  "Disabled",
+                                "fastOpen":  "Enabled",
+                                "assessment":  "These are largely Windows 10 defaults; no aggressive TCP tweaking was found."
+                            },
+                    "smb":  {
+                                "smb1":  false,
+                                "smb2":  true,
+                                "serverRequireSigning":  false,
+                                "serverEnableSigning":  false,
+                                "serverEncryptData":  false,
+                                "rejectUnencryptedAccess":  true,
+                                "clientRequireSigning":  false,
+                                "clientEnableSigning":  true,
+                                "clientPlainTextPassword":  false,
+                                "clientMultiChannel":  true
+                            },
+                    "nameResolution":  {
+                                           "llmnr":  "Enabled (no policy); Repair sets EnableMulticast=0",
+                                           "netbiosOverTcp":  "Default; NodeType not configured",
+                                           "hostsFile":  "Default localhost entry only"
+                                       },
+                    "firewall":  {
+                                     "domain":  {
+                                                    "enabled":  true,
+                                                    "inbound":  "Block",
+                                                    "outbound":  "Allow"
+                                                },
+                                     "private":  {
+                                                     "enabled":  true,
+                                                     "inbound":  "Block",
+                                                     "outbound":  "Allow"
+                                                 },
+                                     "public":  {
+                                                    "enabled":  true,
+                                                    "inbound":  "Block",
+                                                    "outbound":  "Allow"
+                                                }
+                                 },
+                    "deliveryOptimization":  {
+                                                 "downloadMode":  0,
+                                                 "meaning":  "HTTP only; peer-to-peer disabled",
+                                                 "note":  "Replicated as NET-01 in Balanced/Full."
+                                             },
+                    "rdp":  {
+                                "fDenyTSConnections":  1,
+                                "note":  "Protective default preserved and enforced by NET-02 in Full."
+                            }
+                },
+    "services":  {
+                     "total":  332,
+                     "byStartMode":  {
+                                         "automatic":  80,
+                                         "manual":  207,
+                                         "disabled":  43,
+                                         "unknown":  2
+                                     },
+                     "builtInDisabled":  [
+                                             "AppVClient",
+                                             "CDPSvc",
+                                             "diagnosticshub.standardcollector.service",
+                                             "DiagTrack",
+                                             "DialogBlockingService",
+                                             "dmwappushservice",
+                                             "Fax",
+                                             "GameInputSvc",
+                                             "lfsvc",
+                                             "MapsBroker",
+                                             "MsKeyboardFilter",
+                                             "PcaSvc",
+                                             "PhoneSvc",
+                                             "RemoteAccess",
+                                             "RemoteRegistry",
+                                             "RetailDemo",
+                                             "shpamsvc",
+                                             "ssh-agent",
+                                             "TroubleshootingSvc",
+                                             "UevAgentService",
+                                             "WdiServiceHost",
+                                             "WdiSystemHost",
+                                             "WerSvc",
+                                             "WMPNetworkSvc",
+                                             "WslInstaller",
+                                             "XblAuthManager",
+                                             "XblGameSave",
+                                             "XboxGipSvc",
+                                             "XboxNetApiSvc"
+                                         ],
+                     "perUserDisabled":  [
+                                             "OneSyncSvc_23fc3b"
+                                         ],
+                     "thirdPartyDisabled":  [
+                                                "AdobeUpdateService",
+                                                "CorsairCpuIdService",
+                                                "CorsairDeviceControlService",
+                                                "CorsairDeviceListerService",
+                                                "CorsairService",
+                                                "iCUEDevicePluginHost",
+                                                "iCUEUpdateService",
+                                                "LGHUBUpdaterService",
+                                                "LightKeeperService",
+                                                "MSI_Case_Service",
+                                                "MSI_Center_Service",
+                                                "Mystic_Light_Service",
+                                                "Red Giant Service"
+                                            ],
+                     "runningButManual":  [
+                                              "SysMain",
+                                              "WSearch"
+                                          ],
+                     "assessment":  "The telemetry and optional consumer services are disabled intentionally. Some functional services were also disabled: GameInputSvc (controller/game input), Xbox services, CDPSvc (nearby sharing/phone), WerSvc (error reporting), Wdi* (diagnostics), PcaSvc (compatibility assistant) and OneSyncSvc (mail/calendar sync). These are classified individually; only the safe subset is replicated by default. GameInputSvc remains excluded because disabling it breaks controller input."
+                 },
+    "scheduledTasks":  {
+                           "total":  188,
+                           "byState":  {
+                                           "disabled":  71,
+                                           "ready":  115,
+                                           "running":  2
+                                       },
+                           "safeTelemetryDisables":  [
+                                                         "\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser",
+                                                         "\\Microsoft\\Windows\\Application Experience\\ProgramDataUpdater",
+                                                         "\\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator",
+                                                         "\\Microsoft\\Windows\\Customer Experience Improvement Program\\UsbCeip",
+                                                         "\\Microsoft\\Windows\\Feedback\\Siuf\\DmClient",
+                                                         "\\Microsoft\\Windows\\Feedback\\Siuf\\DmClientOnScenarioDownload",
+                                                         "\\Microsoft\\Windows\\Flighting\\FeatureConfig\\UsageDataFlushing",
+                                                         "\\Microsoft\\Windows\\Flighting\\FeatureConfig\\UsageDataReporting",
+                                                         "\\Microsoft\\Windows\\Flighting\\OneSettings\\RefreshCache"
+                                                     ],
+                           "diagnosticDisables":  [
+                                                      "\\Microsoft\\Windows\\DiskDiagnostic\\Microsoft-Windows-DiskDiagnosticDataCollector",
+                                                      "\\Microsoft\\Windows\\DiskDiagnostic\\Microsoft-Windows-DiskDiagnosticResolver",
+                                                      "\\Microsoft\\Windows\\Windows Error Reporting\\QueueReporting",
+                                                      "\\Microsoft\\Windows\\Maps\\MapsToastTask",
+                                                      "\\Microsoft\\Windows\\Maps\\MapsUpdateTask",
+                                                      "\\Microsoft\\Windows\\Device Information\\Device",
+                                                      "\\Microsoft\\Windows\\Device Information\\Device User"
+                                                  ],
+                           "consequentialDisables":  [
+                                                         "\\Microsoft\\Windows\\SystemRestore\\SR",
+                                                         "\\Microsoft\\Windows\\WaaSMedic\\MaintenanceWork",
+                                                         "\\Microsoft\\Windows\\.NET Framework\\.NET Framework NGEN v4.0.30319 Critical",
+                                                         "\\Microsoft\\Windows\\.NET Framework\\.NET Framework NGEN v4.0.30319 64 Critical",
+                                                         "\\Microsoft\\Windows\\RecoveryEnvironment\\VerifyWinRE",
+                                                         "\\Microsoft\\Windows\\InstallService\\WakeUpAndContinueUpdates",
+                                                         "\\Microsoft\\Windows\\InstallService\\WakeUpAndScanForUpdates",
+                                                         "\\Microsoft\\Windows\\SoftwareProtectionPlatform\\SvcRestartTaskLogon",
+                                                         "\\Microsoft\\Windows\\AppListBackup\\Backup",
+                                                         "\\Microsoft\\Windows\\AppListBackup\\BackupNonMaintenance",
+                                                         "\\Microsoft\\Windows\\Workplace Join\\Recovery-Check"
+                                                     ],
+                           "thirdPartyDisables":  [
+                                                      "Adobe Uninstaller",
+                                                      "Google Play Games Notifier",
+                                                      "GPU Tweak III",
+                                                      "OneDrive per-machine/startup tasks",
+                                                      "Tweaking.com - Windows Repair Tray Icon",
+                                                      "Ubisoft Connect Background Update",
+                                                      "XblGameSaveTask"
+                                                  ],
+                           "assessment":  "71 disabled tasks is far above a normal Windows 10 configuration. The telemetry/CEIP subset is benign. The consequential subset reduces recoverability and update repair: System Restore points, WaaSMedic maintenance, WinRE verification, update wake/install tasks and activation retry. Those are flagged and not replicated (Repair re-enables the System Restore and WaaSMedic tasks). An additional 13 background, consent, input-sync, memory-diagnostic and theme-download tasks are replicated in Balanced/Full; XblGameSaveTask is Full only.",
+                           "additionalDisables":  [
+                                                      "\\Microsoft\\Windows\\Application Experience\\StartupAppTask",
+                                                      "\\Microsoft\\Windows\\Autochk\\Proxy",
+                                                      "\\Microsoft\\Windows\\CloudExperienceHost\\CreateObjectTask",
+                                                      "\\Microsoft\\Windows\\ConsentUX\\UnifiedConsent\\UnifiedConsentSyncTask",
+                                                      "\\Microsoft\\Windows\\Diagnosis\\RecommendedTroubleshootingScanner",
+                                                      "\\Microsoft\\Windows\\Input\\LocalUserSyncDataAvailable",
+                                                      "\\Microsoft\\Windows\\Input\\MouseSyncDataAvailable",
+                                                      "\\Microsoft\\Windows\\Input\\PenSyncDataAvailable",
+                                                      "\\Microsoft\\Windows\\Input\\TouchpadSyncDataAvailable",
+                                                      "\\Microsoft\\Windows\\MemoryDiagnostic\\RunFullMemoryDiagnostic",
+                                                      "\\Microsoft\\Windows\\SettingSync\\NetworkStateChangeTask",
+                                                      "\\Microsoft\\Windows\\Shell\\ThemesSyncedImageDownload",
+                                                      "\\Microsoft\\XblGameSave\\XblGameSaveTask"
+                                                  ]
+                       },
+    "appx":  {
+                 "currentUserPackageCount":  166,
+                 "provisionedInboxEntries":  38,
+                 "deprovisionedCount":  16,
+                 "deprovisioned":  [
+                                       "Microsoft.549981C3F5F10_8wekyb3d8bbwe",
+                                       "Microsoft.Copilot_8wekyb3d8bbwe",
+                                       "Microsoft.Edge.GameAssist_8wekyb3d8bbwe",
+                                       "Microsoft.GetHelp_8wekyb3d8bbwe",
+                                       "Microsoft.Getstarted_8wekyb3d8bbwe",
+                                       "Microsoft.Microsoft3DViewer_8wekyb3d8bbwe",
+                                       "Microsoft.MicrosoftOfficeHub_8wekyb3d8bbwe",
+                                       "Microsoft.MixedReality.Portal_8wekyb3d8bbwe",
+                                       "Microsoft.Office.OneNote_8wekyb3d8bbwe",
+                                       "Microsoft.People_8wekyb3d8bbwe",
+                                       "Microsoft.SkypeApp_kzf8qxf38zg5c",
+                                       "Microsoft.Wallet_8wekyb3d8bbwe",
+                                       "Microsoft.Windows.Ai.Copilot.Provider_8wekyb3d8bbwe",
+                                       "microsoft.windowscommunicationsapps_8wekyb3d8bbwe",
+                                       "Microsoft.WindowsFeedbackHub_8wekyb3d8bbwe",
+                                       "Microsoft.YourPhone_8wekyb3d8bbwe"
+                                   ],
+                 "notableInstalled":  [
+                                          "Microsoft.WindowsStore",
+                                          "Microsoft.WindowsCalculator",
+                                          "Microsoft.Windows.Photos",
+                                          "Microsoft.MSPaint",
+                                          "Microsoft.ScreenSketch",
+                                          "Microsoft.WindowsCamera",
+                                          "Microsoft.WindowsSoundRecorder",
+                                          "Microsoft.WindowsAlarms",
+                                          "Microsoft.WindowsMaps",
+                                          "Microsoft.ZuneMusic",
+                                          "Microsoft.ZuneVideo",
+                                          "Microsoft.MicrosoftSolitaireCollection",
+                                          "Microsoft.XboxApp",
+                                          "Microsoft.XboxGamingOverlay",
+                                          "Microsoft.Windows.DevHome",
+                                          "NVIDIACorp.NVIDIAControlPanel",
+                                          "RealtekSemiconductorCorp.RealtekAudioControl",
+                                          "9426MICRO-STARINTERNATION.MSICenter",
+                                          "9426MICRO-STARINTERNATION.MSIGameBar",
+                                          "LGElectronics.LGMonitorApp"
+                                      ],
+                 "assessment":  "Consumer apps were deprovisioned rather than only removed for the current user. Replication offers the same idea only as an explicit opt-in debloat category, because AppX removal is not automatically reversible. Debloat now covers all 16 deprovisioned packages, including Cortana, Copilot, Edge Game Assist and the Copilot AI provider."
+             },
+    "optionalFeatures":  {
+                             "enabledCount":  28,
+                             "disabledCount":  104,
+                             "enabled":  [
+                                             "Containers-DisposableClientVM",
+                                             "Internet-Explorer-Optional-amd64",
+                                             "MediaPlayback",
+                                             "Microsoft-Hyper-V",
+                                             "Microsoft-Hyper-V-All",
+                                             "Microsoft-Hyper-V-Hypervisor",
+                                             "Microsoft-Hyper-V-Management-Clients",
+                                             "Microsoft-Hyper-V-Management-PowerShell",
+                                             "Microsoft-Hyper-V-Services",
+                                             "Microsoft-Hyper-V-Tools-All",
+                                             "MicrosoftWindowsPowerShellV2",
+                                             "MicrosoftWindowsPowerShellV2Root",
+                                             "Microsoft-Windows-Subsystem-Linux",
+                                             "MSRDC-Infrastructure",
+                                             "NetFx3",
+                                             "NetFx4-AdvSrvs",
+                                             "NetFx4Extended-ASPNET45",
+                                             "Printing-Foundation-Features",
+                                             "Printing-Foundation-InternetPrinting-Client",
+                                             "Printing-PrintToPDFServices-Features",
+                                             "Printing-XPSServices-Features",
+                                             "SearchEngine-Client-Package",
+                                             "SmbDirect",
+                                             "VirtualMachinePlatform",
+                                             "WCF-Services45",
+                                             "WCF-TCP-PortSharing45",
+                                             "WindowsMediaPlayer",
+                                             "WorkFolders-Client"
+                                         ],
+                             "assessment":  "Hyper-V, WSL, Sandbox and .NET 3.5 are deliberate developer features. PowerShell 2.0 and IE11 are obsolete and security-relevant; Repair disables both PS2 features and IE11 with DISM. Other optional features are role-dependent and are not cloned."
+                         },
+    "installedSoftware":  {
+                              "uninstallEntryCount":  546,
+                              "publisherCounts":  {
+                                                      "Microsoft Corporation":  303,
+                                                      "Python Software Foundation":  31,
+                                                      "NVIDIA Corporation":  29,
+                                                      "Intel Corporation":  10,
+                                                      "ENE TECHNOLOGY INC.":  10,
+                                                      "Epic Games, Inc.":  4,
+                                                      "Google\\Chrome":  4,
+                                                      "Roblox Corporation":  4,
+                                                      "Adobe Inc.":  3,
+                                                      "Oracle Corporation":  3,
+                                                      "Google LLC":  2,
+                                                      "Nefarius Software Solutions e.U.":  2,
+                                                      "CenterPoint Gaming":  2,
+                                                      "CPUID, Inc.":  2,
+                                                      "Image-Line":  2,
+                                                      "Corsair":  2,
+                                                      "Mozilla":  2
+                                                  },
+                              "character":  "Developer/gaming/audio workstation with Python, Visual Studio components, Git, Node.js, Docker/WSL, Hyper-V, Steam/Epic/Rockstar/Ubisoft games, Adobe, FL Studio/audio tools, Corsair/iCUE/LGHUB/MSI utilities, VirtualBox and Radmin VPN.",
+                              "assessment":  "Application inventory is environment-specific and is not replicated. Product keys, account identifiers and license data were not extracted. The 546 count includes updates, runtimes and components, not 546 distinct user-facing applications."
+                          },
+    "drivers":  {
+                    "signedDriverCount":  263,
+                    "topVendors":  {
+                                       "Microsoft":  129,
+                                       "Standard system devices":  44,
+                                       "Intel":  39,
+                                       "Realtek":  4,
+                                       "NVIDIA":  2,
+                                       "Valve Corporation Audio DDK":  2,
+                                       "Nefarius Software Solutions":  2,
+                                       "Oracle Corporation":  2
+                                   },
+                    "assessment":  "Driver inventory is hardware-specific and is not replicated. A virtual display driver reported Status=Error; that is an existing local issue, not a setting to copy."
+                },
+    "notableFindings":  [
+                            {
+                                "id":  "F-01",
+                                "severity":  "Critical",
+                                "finding":  "Defender real-time protection disabled while Defender is the only registered AV.",
+                                "classification":  "Harmful / security-degrading",
+                                "action":  "Not replicated. Repair category removes the disabling policy. Immediate manual re-enable is recommended."
+                            },
+                            {
+                                "id":  "F-02",
+                                "severity":  "High",
+                                "finding":  "Windows Update automatic updates disabled with NoAutoUpdate=1.",
+                                "classification":  "Harmful / conflicts with servicing requirements",
+                                "action":  "Not replicated. Repair category deletes NoAutoUpdate."
+                            },
+                            {
+                                "id":  "F-03",
+                                "severity":  "High",
+                                "finding":  "System Restore scheduled task (SR) and WaaSMedic maintenance task are disabled.",
+                                "classification":  "Harmful / reduces recoverability and update repair",
+                                "action":  "Not replicated. Repair re-enables both tasks."
+                            },
+                            {
+                                "id":  "F-04",
+                                "severity":  "Medium",
+                                "finding":  "PowerShell 2.0 engine and IE11 optional features remain enabled.",
+                                "classification":  "Obsolete / security-relevant",
+                                "action":  "Not replicated. Repair disables PowerShell 2.0 and IE11 with DISM; re-enable only for a documented legacy dependency."
+                            },
+                            {
+                                "id":  "F-05",
+                                "severity":  "Medium",
+                                "finding":  "GameInputSvc, Xbox services, OneSyncSvc and CDPSvc are disabled.",
+                                "classification":  "Functional risk / gaming and sync features break",
+                                "action":  "Xbox services are offered in Full; GameInputSvc, OneSyncSvc and CDPSvc are never disabled because the functional breakage is not worth the marginal trim."
+                            },
+                            {
+                                "id":  "F-06",
+                                "severity":  "Medium",
+                                "finding":  "Custom pagefile spanning C: (1-2 GB) and F: (20-50 GB).",
+                                "classification":  "Hardware-specific",
+                                "action":  "Not replicated. Target machines use Windows-managed paging unless the operator sizes it deliberately."
+                            },
+                            {
+                                "id":  "F-07",
+                                "severity":  "Low",
+                                "finding":  "Crash dumps set to small (CrashDumpEnabled=3) with MinidumpsCount=5.",
+                                "classification":  "Intentional disk-saving optimization / diagnostic tradeoff",
+                                "action":  "Not replicated as a preference. Repair restores CrashDumpEnabled=7 so automatic memory dumps are available for diagnosis."
+                            },
+                            {
+                                "id":  "F-08",
+                                "severity":  "Low",
+                                "finding":  "StartLayoutFile policy points to a missing C:\\Windows\\StartMenuLayout.xml while LockedStartLayout=0.",
+                                "classification":  "Stale/inert policy artifact",
+                                "action":  "Not replicated. No functional effect while the lock is off."
+                            },
+                            {
+                                "id":  "F-09",
+                                "severity":  "Info",
+                                "finding":  "UAC, firewall, Secure Boot, SMBv1-off and RDP-off are healthy.",
+                                "classification":  "Protective defaults to preserve",
+                                "action":  "Replication never weakens these; Repair can restore them if a target machine differs."
+                            },
+                            {
+                                "id":  "F-10",
+                                "severity":  "Info",
+                                "finding":  "Ultimate Performance, HAGS, GameDVR-off and 100% minimum processor state form a coherent desktop latency-tuning profile.",
+                                "classification":  "Performance tuning",
+                                "action":  "Replicated in Balanced/Full as 85 GUID-based power settings, including hidden processor values. Thermal, voltage and overclocking settings are excluded; laptops require -Force."
+                            },
+                            {
+                                "id":  "F-11",
+                                "severity":  "Info",
+                                "finding":  "136 effective power settings were captured from the active Ultimate Performance scheme, including hidden processor and storage values.",
+                                "classification":  "Performance tuning",
+                                "action":  "85 defensible AC/DC settings are replicated by GUID; cooling policy, duty cycling and throttle states are excluded as thermal/hardware-dependent."
+                            },
+                            {
+                                "id":  "F-12",
+                                "severity":  "Info",
+                                "finding":  "The reference also contains portable privacy, Explorer, notification, search-indexing, Delivery Optimization and additional disabled-task preferences.",
+                                "classification":  "Privacy/shell/network preference",
+                                "action":  "Replicated across Safe, Balanced and Full; the broadest selection is -Complete."
+                            },
+                            {
+                                "id":  "F-13",
+                                "severity":  "Info",
+                                "finding":  "Repair coverage now includes Defender cloud/sample settings, SMB signing, LLMNR, automatic crash dumps, the 22H2 feature pin and obsolete PS2/IE11 features.",
+                                "classification":  "Protective repair",
+                                "action":  "RepairOnly, requires -Repair and Apply -Force; review -Mode DryRun -Repair first."
+                            }
+                        ],
+    "limitations":  [
+                        "The audit ran without elevation. DISM /Get-Features, Get-AppxProvisionedPackage, Defender exclusions, firewall rules, secedit policy export, BCD and BitLocker/TPM were unavailable or incomplete.",
+                        "The provisioned AppX list was approximated from HKLM Appx\\AppxAllUserStore\\InboxApplications; the authoritative DISM list may differ.",
+                        "Several Windows defaults are undocumented or build-dependent. Where a baseline could not be confirmed, the differences document records medium/low confidence instead of inventing a default.",
+                        "The audit is a point-in-time snapshot. Installed updates, Defender signatures and application inventory will drift.",
+                        "The signed-driver inventory lists both an NVIDIA GeForce GTX 1650 and an NVIDIA GeForce RTX 5070. The hardware summary captured only the GTX 1650 through Win32_VideoController, so the RTX 5070 entry is recorded from the driver inventory rather than a live display-adapter query. No GPU-specific settings are replicated.",
+                        "Machine identifiers, serial numbers, adapter MAC addresses, account SIDs/MUIDs, product keys and personal file paths were observed but are redacted from all deliverables.",
+                        "No replication or rollback script was executed during this audit; scripts were syntax-checked only.",
+                        "Power values were captured from the live Ultimate Performance scheme. Per-setting Windows defaults vary by plan, OEM image and hardware; the entries record effective values rather than asserted defaults.",
+                        "No vanilla Windows 10 VM was available for a direct registry/task diff. Baseline confidence is therefore Medium or Low where Microsoft behavior is build- or OEM-dependent.",
+                        "Full scheduled-task XML (triggers, actions, conditions) and some elevated inventories remain unavailable. No custom third-party task was recreated; only built-in tasks whose state was observed are changed."
+                    ],
+    "redaction":  [
+                      "Hostname and user profile name replaced with [redacted].",
+                      "Motherboard/disk serial numbers omitted.",
+                      "Network adapter MAC addresses, IP addresses and VPN identifiers omitted; only adapter classes are recorded.",
+                      "Microsoft account identifiers, SIDs and MUIDs omitted.",
+                      "Software product keys and activation identifiers omitted.",
+                      "Personal wallpaper paths, taskbar pins and Start layout contents omitted.",
+                      "Browser profiles, sessions, cookies and credentials were not inspected."
+                  ],
+    "evidenceIndex":  [
+                          {
+                              "file":  "_audit/00-system.json",
+                              "contents":  "system identity, admin status, uptime, locale"
+                          },
+                          {
+                              "file":  "_audit/01-hardware.json",
+                              "contents":  "hardware, edition, build, CPU/RAM"
+                          },
+                          {
+                              "file":  "_audit/02-hotfix.json",
+                              "contents":  "installed updates"
+                          },
+                          {
+                              "file":  "_audit/03b-optionalfeatures-cim.json",
+                              "contents":  "optional feature states"
+                          },
+                          {
+                              "file":  "_audit/05-appx-currentuser.json",
+                              "contents":  "current-user AppX inventory"
+                          },
+                          {
+                              "file":  "_audit/06b-Deprovisioned.txt",
+                              "contents":  "deprovisioned AppX names"
+                          },
+                          {
+                              "file":  "_audit/06b-Applications.txt",
+                              "contents":  "provisioned inbox AppX entries"
+                          },
+                          {
+                              "file":  "_audit/07-services.json",
+                              "contents":  "service states, start modes, dependencies"
+                          },
+                          {
+                              "file":  "_audit/07b-services-registry.json",
+                              "contents":  "service registry detail"
+                          },
+                          {
+                              "file":  "_audit/07c-disabledservices-detail.json",
+                              "contents":  "disabled service detail"
+                          },
+                          {
+                              "file":  "_audit/08-scheduledtasks.json",
+                              "contents":  "scheduled task states"
+                          },
+                          {
+                              "file":  "_audit/08b-disabledtasks-detail.json",
+                              "contents":  "disabled task detail"
+                          },
+                          {
+                              "file":  "_audit/09-runkeys.json",
+                              "contents":  "Run and StartupApproved keys"
+                          },
+                          {
+                              "file":  "_audit/10-policies.json",
+                              "contents":  "policy registry values"
+                          },
+                          {
+                              "file":  "_audit/11-explorer-ui.json",
+                              "contents":  "Explorer/UI/visual-effects values"
+                          },
+                          {
+                              "file":  "_audit/12b-power-settings.json",
+                              "contents":  "active power scheme values"
+                          },
+                          {
+                              "file":  "_audit/13-search-privacy.json",
+                              "contents":  "search and privacy settings"
+                          },
+                          {
+                              "file":  "_audit/14-windowsupdate.json",
+                              "contents":  "Windows Update state"
+                          },
+                          {
+                              "file":  "_audit/15-multimedia-gpu-game.json",
+                              "contents":  "multimedia/GPU/GameDVR settings"
+                          },
+                          {
+                              "file":  "_audit/16-storage-indexing.json",
+                              "contents":  "search/filesystem/storage settings"
+                          },
+                          {
+                              "file":  "_audit/17-explorer-startup.json",
+                              "contents":  "shell startup and taskbar settings"
+                          },
+                          {
+                              "file":  "_audit/18-installed-software.json",
+                              "contents":  "installed software inventory"
+                          },
+                          {
+                              "file":  "_audit/19-defender-status.json",
+                              "contents":  "Defender status"
+                          },
+                          {
+                              "file":  "_audit/19b-defender-prefs.json",
+                              "contents":  "Defender preferences"
+                          },
+                          {
+                              "file":  "_audit/20-hosts-active.txt",
+                              "contents":  "hosts file"
+                          },
+                          {
+                              "file":  "_audit/21-visual-effects.json",
+                              "contents":  "visual effects"
+                          },
+                          {
+                              "file":  "_audit/22-kernel-power.json",
+                              "contents":  "kernel/power/memory settings"
+                          },
+                          {
+                              "file":  "_audit/23-environment.json",
+                              "contents":  "environment variables"
+                          },
+                          {
+                              "file":  "_audit/24-startup.json",
+                              "contents":  "startup commands"
+                          },
+                          {
+                              "file":  "_audit/25b-shell-context-clean.json",
+                              "contents":  "context menu entries"
+                          },
+                          {
+                              "file":  "_audit/26-security-network-policy.json",
+                              "contents":  "LSA/SMB/RDP/network policy"
+                          },
+                          {
+                              "file":  "_audit/27-defender-registry.json",
+                              "contents":  "Defender registry values"
+                          },
+                          {
+                              "file":  "_audit/28-secureboot-vbs.json",
+                              "contents":  "Secure Boot/DeviceGuard values"
+                          },
+                          {
+                              "file":  "_audit/29-shell-policies.json",
+                              "contents":  "shell policies"
+                          },
+                          {
+                              "file":  "_audit/30-privacy-capabilities.json",
+                              "contents":  "capability consent store"
+                          },
+                          {
+                              "file":  "_audit/31-taskbar-start.json",
+                              "contents":  "taskbar/start binary settings"
+                          },
+                          {
+                              "file":  "_audit/32-systeminfo.txt",
+                              "contents":  "systeminfo output"
+                          },
+                          {
+                              "file":  "_audit/33-compat.json",
+                              "contents":  "application compatibility layers"
+                          },
+                          {
+                              "file":  "_audit/34-all-policies.json",
+                              "contents":  "complete policy branch"
+                          },
+                          {
+                              "file":  "_audit/35-drivers.json",
+                              "contents":  "PnP signed driver inventory"
+                          },
+                          {
+                              "file":  "_audit/36-shell-blocks.json",
+                              "contents":  "shell extension approvals/blocks"
+                          },
+                          {
+                              "file":  "_audit/37-integrity-locale.json",
+                              "contents":  "Winlogon/locale/keyboard"
+                          },
+                          {
+                              "file":  "_audit/38-explorer-machine.json",
+                              "contents":  "machine-wide Explorer settings"
+                          },
+                          {
+                              "file":  "_audit/39-kernel-storage.json",
+                              "contents":  "kernel/storage/priority values"
+                          },
+                          {
+                              "file":  "_audit/40-notifications-search.json",
+                              "contents":  "notifications/search/content settings"
+                          },
+                          {
+                              "file":  "_audit/41-power-effective.json",
+                              "contents":  "136 effective power settings with subgroup/setting GUIDs and AC/DC values"
+                          }
+                      ],
+    "expandedAt":  "2026-12-13T15:10:00Z",
+    "toolkit":  {
+                    "scripts":  [
+                                    "Windows-Replication.ps1",
+                                    "Windows-Rollback.ps1"
+                                ],
+                    "version":  "2.0.0",
+                    "replicationItems":  271,
+                    "categories":  [
+                                       "Privacy",
+                                       "Shell",
+                                       "Storage",
+                                       "Network",
+                                       "Performance",
+                                       "Services",
+                                       "Tasks",
+                                       "Developer",
+                                       "Debloat",
+                                       "Repair"
+                                   ],
+                    "broadestSelection":  "-Mode Apply -Complete -Force (preview with -Mode DryRun -Complete)",
+                    "note":  "Counts are for the expanded v2.0.0 definition set; List and DryRun report the live totals."
+                }
+}
