@@ -418,3 +418,11 @@ Privacy, power, service and debloat settings involve real tradeoffs. Review the 
 output and `System-Differences.json`, keep a backup, and validate on a test system before
 deploying. The authors are not responsible for data loss, broken applications, missed
 updates or security exposure caused by copying settings without understanding them.
+
+---
+
+## License
+
+This project is licensed under the Vertilax Special License (VSL v1.1) — see
+[LICENSE](LICENSE). All rights reserved. Viewing the source does not grant
+redistribution, modification or commercialization rights.
